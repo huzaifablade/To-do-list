@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Styled Bootstrap To-Do list</title>
+
+        <!-- Bootstrap 5.3 CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+        <style>
+    body{
+        background: linear-gradient(135deg, #74ebd5, #9face6);
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .card{
+        width:350px;
+        border:none;
+        border-radius:15px;
+        box-shadow:0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .card-header{
+        background:#0d6efd;
+        color:#fff;
+        text-align:center;
+        font-size:22px;
+        font-weight:bold;
+        border-radius:15px 15px 0 0 !important;
+    }
+
+    .dropdown-toggle{
+        border-radius:10px;
+        font-weight:500;
+    }
+
+    .dropdown-menu{
+        border-radius:10px;
+        box-shadow:0 5px 15px rgba(0,0,0,.2);
+    }
+
+    .dropdown-item{
+        padding:12px;
+        transition:.3s;
+    }
+
+    .dropdown-item:hover{
+        background:#0d6efd;
+        color:white;
+    }
+  </style>
+
+    </head>
+    <body>
+
+        <div class="card">
+            <div class="card-header">
+                Select Your Sport
+            </div>
+
+            <div class="card-body">
+
+                <div class="dropdown">
+
+                    <div class="input-group mb-3">
+                        <input type="text" id="taskInput" class="form-control"
+                            placeholder="Enter a new task">
+                        <button class="btn btn-primary" onclick="addTask()">Add
+                            Task</button>
+                    </div>
+
+                    <ul class="list-group" id="taskList">
+
+                        <li
+                            class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <input type="checkbox"
+                                    class="form-check-input me-2"
+                                    onchange="markDone(this)">
+                                <span>📚 Complete Mathematics Assignment</span>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm"
+                                onclick="deleteTask(this)">Delete</button>
+                        </li>
+
+                        <li
+                            class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <input type="checkbox"
+                                    class="form-check-input me-2"
+                                    onchange="markDone(this)">
+                                <span>📝 Prepare for English Quiz</span>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm"
+                                onclick="deleteTask(this)">Delete</button>
+                        </li>
+
+                        <li
+                            class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <input type="checkbox"
+                                    class="form-check-input me-2"
+                                    onchange="markDone(this)">
+                                <span>📖 Read Chapter 5 of Science</span>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm"
+                                onclick="deleteTask(this)">Delete</button>
+                        </li>
+
+                        <li
+                            class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <input type="checkbox"
+                                    class="form-check-input me-2"
+                                    onchange="markDone(this)">
+                                <span>🎒 Pack School Bag for Tomorrow</span>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm"
+                                onclick="deleteTask(this)">Delete</button>
+                        </li>
+
+                        <li
+                            class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <input type="checkbox"
+                                    class="form-check-input me-2"
+                                    onchange="markDone(this)">
+                                <span>📅 Submit History Project</span>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm"
+                                onclick="deleteTask(this)">Delete</button>
+                        </li>
+
+                    </ul> </div>
+
+            </div>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+        </script>
+        <script>
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+    let task = input.value.trim();
+
+    if (task === "") {
+        alert("Please enter a task.");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.className = "list-group-item d-flex justify-content-between align-items-center";
+
+    li.innerHTML = `
+        <div>
+            <input type="checkbox" class="form-check-input me-2" onchange="markDone(this)">
+            <span>${task}</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm" onclick="deleteTask(this)">
+            Delete
+        </button>
+    `;
+
+    document.getElementById("taskList").appendChild(li);
+    input.value = "";
+}
+
+function deleteTask(button) {
+    button.parentElement.remove();
+}
+
+function markDone(checkbox) {
+    const task = checkbox.nextElementSibling;
+
+    if (checkbox.checked) {
+        task.style.textDecoration = "line-through";
+        task.style.color = "gray";
+    } else {
+        task.style.textDecoration = "none";
+        task.style.color = "black";
+    }
+}
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+    let task = input.value.trim();
+
+    if (task === "") {
+        alert("Please enter a task.");
+        return;
+    }
+
+
+    // Automatic Icons List
+    let icons = [
+        "📚",
+        "📝",
+        "📖",
+        "🎒",
+        "📅",
+        "✅",
+        "💻",
+        "🏆",
+        "⭐",
+        "🔥",
+        "🚀",
+        "🎯"
+    ];
+
+
+    // Random icon select
+    let randomIcon = icons[Math.floor(Math.random() * icons.length)];
+
+
+    let li = document.createElement("li");
+
+    li.className = "list-group-item d-flex justify-content-between align-items-center";
+
+
+    li.innerHTML = `
+        <div>
+            <input type="checkbox" 
+            class="form-check-input me-2" 
+            onchange="markDone(this)">
+
+            <span>${randomIcon} ${task}</span>
+        </div>
+
+        <button class="btn btn-outline-danger btn-sm" onclick="deleteTask(this)">
+            Delete
+        </button>
+    `;
+
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+}
+</script>
+    </body>
+</html>
